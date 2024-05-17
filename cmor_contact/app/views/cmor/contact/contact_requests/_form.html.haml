@@ -1,4 +1,8 @@
 = simple_form_for(resource, remote: request.xhr?) do |f|
   = render 'form_errors', resource: f.object
   = render 'form_fields', form: f
+
+  .mb-4= recaptcha_tags if Cmor::Contact::Configuration.spam_protection == :google_recaptcha_v2
+  = recaptcha_v3(action: 'create/contact_request/contact/cmor', site_key: Recaptcha.configuration.site_key) if Cmor::Contact::Configuration.spam_protection == :google_recaptcha_v3
+
   = render 'form_buttons', form: f
